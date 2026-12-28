@@ -50,15 +50,6 @@ I'm designing and building Momo on my own, focusing on:
 
 ---
 
-## 🚀 Run it locally
-
-You need Node.js, pnpm, and an Android emulator or a phone with Expo Go.
-
-    pnpm install
-    pnpm expo start
-
----
-
 ## 🧩 Challenges solved
 
 Coming as I build.
