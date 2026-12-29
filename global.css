@@ -2,3 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --page: #fafafa;
+  --card: #ffffff;
+  --wall: #f3f2f4;
+  --ink: #302a2d;
+  --muted: #6b6368;
+  --accent: #7a4683;
+  --plum: #7a4683;
+  --plum-pressed: #512b58;
+  --on-plum: #ffffff;
+  --plum-pale: #f0e5f1;
+  --line: #eee9ef;
+  --off: #d5cdd7;
+  --bubble: #302a2d;
+  --on-bubble: #ffffff;
+  --danger: #d70015;
+  --dim: #302a2d73;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #302a2d;
+    --card: #40383c;
+    --wall: #272225;
+    --ink: #f6f2f4;
+    --muted: #b9b0b5;
+    --accent: #d9bedd;
+    --plum: #8f569a;
+    --plum-pressed: #6a3f74;
+    --on-plum: #ffffff;
+    --plum-pale: #5a4660;
+    --line: #4d454a;
+    --off: #6b6167;
+    --bubble: #f6f0e7;
+    --on-bubble: #302a2d;
+    --danger: #ff9a94;
+    --dim: #0000008c;
+  }
+}
