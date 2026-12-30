@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { router } from "expo-router";
+import { useEffect, useRef } from "react";
 import {
   KeyboardAvoidingView,
   Text,
@@ -12,20 +13,18 @@ import { MomoAnimation } from "../../components/MomoAnimation";
 import { OnboardingTopBar } from "../../components/navigation/OnboardingTopBar";
 import { BottomFade } from "../../components/ui/BottomFade";
 import { MainButton } from "../../components/ui/MainButton";
-import { router } from "expo-router";
-
-const idle = require("../../assets/momo/animated/idle.json");
+import { useOnboarding } from "../../context/OnboardingContext";
 
 export default function NameScreen() {
-  const [name, setName] = useState("");
+  const { name, setName } = useOnboarding();
   const input = useRef(null);
   const insets = useSafeAreaInsets();
   const theme = useColorScheme();
 
+  const idle = require("../../assets/momo/animated/idle.json");
   const hasName = name.trim().length > 0;
   const bottomSpace = Math.max(insets.bottom, 16);
 
-  // Opens the keyboard after the page has faded in
   useEffect(() => {
     const timer = setTimeout(() => input.current?.focus(), 800);
     return () => clearTimeout(timer);
@@ -40,13 +39,13 @@ export default function NameScreen() {
     >
       <OnboardingTopBar />
 
-      <View className="flex-1 items-center px-6 pt-14">
+      <View className="flex-1 px-6 pt-14 pb-4">
         <Animated.View
           entering={FadeIn.duration(300).delay(300)}
-          className="w-[241px]"
+          className="h-[241px] shrink aspect-square self-center"
         >
           <MomoAnimation source={idle} autoPlay loop />
-          <BottomFade className="h-[93px]" />
+          <BottomFade className="h-[39%]" />
         </Animated.View>
 
         <Animated.View
@@ -63,7 +62,7 @@ export default function NameScreen() {
 
         <Animated.View
           entering={FadeInDown.duration(300).delay(600)}
-          className="w-full mt-4"
+          className="mt-4"
         >
           <TextInput
             ref={input}
@@ -87,7 +86,14 @@ export default function NameScreen() {
         className="px-6"
         style={{ paddingBottom: bottomSpace }}
       >
-        <MainButton label="Next" disabled={!hasName} onPress={() => router.push("/")}/>
+        <MainButton
+          label="Next"
+          disabled={!hasName}
+          onPress={() => {
+            setName(name.trim());
+            router.push("/intro-welcome");
+          }}
+        />
       </Animated.View>
     </KeyboardAvoidingView>
   );

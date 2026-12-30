@@ -1,21 +1,22 @@
-import { Pressable, View, Text, useColorScheme } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { router } from "expo-router";
+import * as Haptics from "expo-haptics";
 import { Image } from "expo-image";
-import * as Haptics from "expo-haptics"
+import { router } from "expo-router";
+import { Pressable, Text, useColorScheme, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-export const OnboardingTopBar = ({ onSkip }) => {
+export const OnboardingTopBar = ({ onSkip, onBack }) => {
   const insets = useSafeAreaInsets();
   const theme = useColorScheme();
+
   return (
     <View
-      className="flex-row pr-6 pl-4 items-center absolute left-0 right-0 z-10 justify-between mt-5"
-      style={{ top: insets.top }}
+      className="flex-row pr-6 pl-4 items-center absolute left-0 right-0 z-10 justify-between"
+      style={{ top: insets.top + 32 }}
     >
       <Pressable
         onPress={() => {
           Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-          router.back();
+          onBack ? onBack() : router.back();
         }}
         hitSlop={10}
         accessibilityRole="button"
@@ -30,6 +31,7 @@ export const OnboardingTopBar = ({ onSkip }) => {
       <Pressable
         onPress={onSkip}
         className="transition-opacity opacity-100 active:opacity-60 ease-out duration-[120ms]"
+        hitSlop={11}
       >
         <Text className="font-label text-[17px] leading-[22px] text-ink">
           Skip

@@ -1,8 +1,11 @@
-import { Stack } from "expo-router";
-import "../global.css";
 import { useFonts } from "expo-font";
+import { Stack } from "expo-router";
+import { useColorScheme } from "react-native";
+import { OnboardingProvider } from "../context/OnboardingContext";
+import "../global.css";
 
 export default function RootLayout() {
+  const theme = useColorScheme();
   const [loaded, error] = useFonts({
     "Allo-SemiBold": require("../assets/fonts/Allo-SemiBold.otf"),
     "Allo-Regular": require("../assets/fonts/Allo-Regular.otf"),
@@ -12,12 +15,17 @@ export default function RootLayout() {
   if (!loaded && !error) return null;
 
   return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-        animation: "fade",
-        animationDuration: 250,
-      }}
-    />
+    <OnboardingProvider>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          animation: "fade",
+          animationDuration: 250,
+          contentStyle: {
+            backgroundColor: theme === "dark" ? "#302a2d" : "#fafafa",
+          },
+        }}
+      />
+    </OnboardingProvider>
   );
 }

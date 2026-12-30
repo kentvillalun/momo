@@ -1,5 +1,6 @@
-import { Pressable, Text } from "react-native";
 import * as Haptics from "expo-haptics";
+import { Pressable } from "react-native";
+import Animated, { FadeIn } from "react-native-reanimated";
 
 export const MainButton = ({ label, onPress, disabled = false }) => {
   const handlePress = () => {
@@ -17,13 +18,15 @@ export const MainButton = ({ label, onPress, disabled = false }) => {
       }`}
       style={{ borderCurve: "continuous" }}
     >
-      <Text
+      <Animated.Text
+        key={label}
         className={`font-label text-[17px] leading-[22px] text-center ${
           disabled ? "text-muted" : "text-on-plum"
         }`}
+        entering={FadeIn.duration(200)}
       >
         {label}
-      </Text>
+      </Animated.Text>
     </Pressable>
   );
 };
