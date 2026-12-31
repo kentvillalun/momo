@@ -16,13 +16,13 @@ import { MainButton } from "../../components/ui/MainButton";
 import { useOnboarding } from "../../context/OnboardingContext";
 
 export default function NameScreen() {
-  const { name, setName } = useOnboarding();
+  const { nickname, setNickname } = useOnboarding();
   const input = useRef(null);
   const insets = useSafeAreaInsets();
   const theme = useColorScheme();
 
   const idle = require("../../assets/momo/animated/idle.json");
-  const hasName = name.trim().length > 0;
+  const hasName = nickname.trim().length > 0;
   const bottomSpace = Math.max(insets.bottom, 16);
 
   useEffect(() => {
@@ -66,8 +66,8 @@ export default function NameScreen() {
         >
           <TextInput
             ref={input}
-            value={name}
-            onChangeText={setName}
+            value={nickname}
+            onChangeText={setNickname}
             placeholder="Your name"
             placeholderTextColor={theme === "dark" ? "#b9b0b5" : "#6b6368"}
             selectionColor={theme === "dark" ? "#d9bedd" : "#7a4683"}
@@ -90,7 +90,7 @@ export default function NameScreen() {
           label="Next"
           disabled={!hasName}
           onPress={() => {
-            setName(name.trim());
+            setNickname(nickname.trim());
             router.push("/intro-welcome");
           }}
         />

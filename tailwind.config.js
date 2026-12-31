@@ -21,11 +21,15 @@ module.exports = {
         "on-bubble": "var(--on-bubble)",
         danger: "var(--danger)",
         dim: "var(--dim)",
+        picked: "var(--picked)",
       },
       fontFamily: {
         title: ["Nunito-ExtraBold"],
         label: ["Allo-SemiBold"],
         body: ["Allo-Regular"],
+      },
+      transitionDuration: {
+        press: "200ms",
       },
     },
   },

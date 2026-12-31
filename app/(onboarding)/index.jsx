@@ -142,7 +142,7 @@ export default function WelcomeScreen() {
                 onPress={() => router.push("/name")}
               />
               <Pressable
-                className="transition-opacity opacity-100 active:opacity-60 ease-out duration-[120ms]"
+                className="transition-opacity opacity-100 active:opacity-60 ease-out duration-press"
                 hitSlop={11}
                 accessibilityRole="button"
                 onPress={() => {

@@ -13,7 +13,7 @@ import { useOnboarding } from "../../context/OnboardingContext";
 export default function IntroWelcome() {
   const insets = useSafeAreaInsets();
   const theme = useColorScheme();
-  const { name } = useOnboarding();
+  const { nickname } = useOnboarding();
   const bottomSpace = Math.max(insets.bottom, 16);
   const [step, setStep] = useState("question");
 
@@ -79,7 +79,7 @@ export default function IntroWelcome() {
               className="font-label text-ink text-[17px] leading-[22px]"
               entering={FadeInDown.duration(300).delay(450)}
             >
-              Nice to meet you, {name}.
+              Nice to meet you, {nickname}.
             </Animated.Text>
             <Animated.View
               className="gap-2"
@@ -104,7 +104,7 @@ export default function IntroWelcome() {
                 className="font-title text-ink text-[46px] leading-[50px]"
                 entering={FadeInDown.duration(300).delay(400)}
               >
-                You’re not{"\n"}alone, {name}.
+                You’re not{"\n"}alone, {nickname}.
               </Animated.Text>
               <Animated.Text
                 className="font-body text-muted text-[17px] leading-[22px]"

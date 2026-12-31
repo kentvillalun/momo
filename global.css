@@ -19,6 +19,7 @@
   --on-bubble: #ffffff;
   --danger: #d70015;
   --dim: #302a2d73;
+  --picked: #f5edf6;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -39,5 +40,6 @@
     --on-bubble: #302a2d;
     --danger: #ff9a94;
     --dim: #0000008c;
+    --picked: #5a4660;
   }
 }

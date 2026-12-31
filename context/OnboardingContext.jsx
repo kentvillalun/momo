@@ -1,12 +1,16 @@
-import { useState, createContext, useContext } from "react";
+import { createContext, useContext, useState } from "react";
 
 const OnboardingContext = createContext(null);
 
 export const OnboardingProvider = ({ children }) => {
-  const [name, setName] = useState("");
+  const [nickname, setNickname] = useState("");
+  const [type, setType] = useState(null);
+  const [name, setName] = useState(null);
 
   return (
-    <OnboardingContext.Provider value={{ name, setName }}>
+    <OnboardingContext.Provider
+      value={{ nickname, setNickname, type, setType, name, setName }}
+    >
       {children}
     </OnboardingContext.Provider>
   );

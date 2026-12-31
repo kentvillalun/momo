@@ -13,7 +13,7 @@ export const MainButton = ({ label, onPress, disabled = false }) => {
       onPress={handlePress}
       disabled={disabled}
       accessibilityRole="button"
-      className={`py-[19px] rounded-[20px] scale-100 active:scale-[0.97] transition-all duration-[120ms] ease-out ${
+      className={`py-[19px] rounded-[20px] scale-100 active:scale-[0.97] transition-all duration-200 ease-out ${
         disabled ? "bg-plum-pale" : "bg-plum"
       }`}
       style={{ borderCurve: "continuous" }}

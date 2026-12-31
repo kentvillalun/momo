@@ -22,7 +22,7 @@ import { useOnboarding } from "../../context/OnboardingContext";
 
 export default function IntroHelp() {
   const insets = useSafeAreaInsets();
-  const { name } = useOnboarding();
+  const { nickname } = useOnboarding();
   const bottomSpace = Math.max(insets.bottom, 16);
   const [step, setStep] = useState("remember");
 
@@ -31,10 +31,13 @@ export default function IntroHelp() {
 
   const height = useSharedValue(1);
   const proudOpacity = useSharedValue(0);
+  const leaving = useSharedValue(0);
 
-  const bounceStyle = useAnimatedStyle(() => ({
-    transform: [{ scaleY: height.value }],
+  const momoStyle = useAnimatedStyle(() => ({
+    opacity: 1 - leaving.value,
+    transform: [{ translateY: leaving.value * 80 }, { scaleY: height.value }],
   }));
+  const wordsStyle = useAnimatedStyle(() => ({ opacity: 1 - leaving.value }));
   const idleStyle = useAnimatedStyle(() => ({
     opacity: 1 - proudOpacity.value,
   }));
@@ -57,6 +60,17 @@ export default function IntroHelp() {
       delay + 120,
       withTiming(isRemind ? 1 : 0, { duration: 0 }),
     );
+  };
+
+  const openSetup = () => {
+    if (leaving.value > 0) return;
+
+    // Setup covers this page, so put everything back for when they return.
+    leaving.value = withSequence(
+      withTiming(1, { duration: 250 }),
+      withDelay(600, withTiming(0, { duration: 0 })),
+    );
+    setTimeout(() => router.push("/setup"), 250);
   };
 
   return (
@@ -93,6 +107,7 @@ export default function IntroHelp() {
       {step === "remind" && (
         <Animated.View
           className="gap-4 px-6"
+          style={wordsStyle}
           exiting={FadeOut.duration(200)}
         >
           <View className="gap-2">
@@ -111,18 +126,18 @@ export default function IntroHelp() {
           </View>
           <Animated.View entering={FadeInDown.duration(300).delay(1100)}>
             <SpeechBubble>
-              {name}, it’s time for{"\n"}your Vitamin C.
+              {nickname}, it’s time for{"\n"}your Vitamin C.
             </SpeechBubble>
           </Animated.View>
         </Animated.View>
       )}
 
-      <View className="flex-1 overflow-hidden">
+      <View className="flex-1 ">
         <Animated.View
           className="absolute -top-[7%] left-[3%] h-[107%] aspect-square"
           entering={FadeIn.duration(300).delay(300)}
         >
-          <Animated.View style={[{ transformOrigin: "bottom" }, bounceStyle]}>
+          <Animated.View style={[{ transformOrigin: "bottom" }, momoStyle]}>
             <Animated.View style={idleStyle}>
               <MomoAnimation source={idle} loop autoPlay />
             </Animated.View>
@@ -143,7 +158,7 @@ export default function IntroHelp() {
           label={step === "remember" ? "What else?" : "Let’s set it up"}
           onPress={() => {
             if (step === "remember") goTo("remind");
-            else if (step === "remind") router.push("/setup");
+            else if (step === "remind") openSetup();
           }}
         />
       </Animated.View>
