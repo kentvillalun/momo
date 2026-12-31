@@ -6,10 +6,23 @@ export const OnboardingProvider = ({ children }) => {
   const [nickname, setNickname] = useState("");
   const [type, setType] = useState(null);
   const [name, setName] = useState(null);
+  const [addedNames, setAddedNames] = useState([]);
+  const [schedule, setSchedule] = useState(null);
 
   return (
     <OnboardingContext.Provider
-      value={{ nickname, setNickname, type, setType, name, setName }}
+      value={{
+        nickname,
+        setNickname,
+        type,
+        setType,
+        name,
+        setName,
+        addedNames,
+        setAddedNames,
+        schedule,
+        setSchedule,
+      }}
     >
       {children}
     </OnboardingContext.Provider>

@@ -4,6 +4,10 @@ import { useColorScheme } from "react-native";
 import { OnboardingProvider } from "../context/OnboardingContext";
 import "../global.css";
 
+export const unstable_settings = {
+  anchor: "(onboarding)/index",
+}
+
 export default function RootLayout() {
   const theme = useColorScheme();
   const [loaded, error] = useFonts({

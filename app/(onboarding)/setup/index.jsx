@@ -4,24 +4,32 @@ import Animated, { FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { OnboardingTopBar } from "../../../components/navigation/OnboardingTopBar";
 import { PickQuestion } from "../../../components/setup/PickQuestion";
+import { ScheduleQuestion } from "../../../components/setup/ScheduleQuestion";
 import { TypeQuestion } from "../../../components/setup/TypeQuestion";
 import { MainButton } from "../../../components/ui/MainButton";
 import { useOnboarding } from "../../../context/OnboardingContext";
 
 export default function SetupType() {
   const insets = useSafeAreaInsets();
-  const { type, name } = useOnboarding();
+  const { type, name, schedule } = useOnboarding();
   const [index, setIndex] = useState(0);
+  const [goingBack, setGoingBack] = useState(false);
 
   const steps = [
     { id: "type", progress: 25, done: !!type },
-    { id: "pick", progress: 48, done: !!name },
+    { id: "pick", progress: 42, done: !!name },
+    { id: "schedule", progress: 59, done: !!schedule },
   ];
 
   const step = steps[index];
 
-  const goNext = () => setIndex(index + 1);
-  const goBack = () => setIndex(index - 1);
+  const goTo = (nextIndex) => {
+    setGoingBack(nextIndex < index);
+    requestAnimationFrame(() => setIndex(nextIndex));
+  };
+
+  const goNext = () => goTo(index + 1);
+  const goBack = () => goTo(index - 1);
 
   return (
     <View
@@ -33,8 +41,9 @@ export default function SetupType() {
         onBack={index > 0 ? goBack : undefined}
       />
 
-      {step.id === "type" && <TypeQuestion />}
-      {step.id === "pick" && <PickQuestion />}
+      {step.id === "type" && <TypeQuestion goingBack={goingBack} />}
+      {step.id === "pick" && <PickQuestion goingBack={goingBack} />}
+      {step.id === "schedule" && <ScheduleQuestion goingBack={goingBack} />}
 
       <Animated.View
         entering={FadeInDown.duration(300).delay(950)}
