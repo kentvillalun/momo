@@ -25,8 +25,8 @@ export const ScheduleCard = ({
     source: clock,
   };
 
-  const noScheduleDetailes = {
-    title: "Only when I needed it",
+  const noScheduleDetails = {
+    title: "Only when I need it",
     description: "no schedule",
     source: glassWater,
   };
@@ -41,6 +41,8 @@ export const ScheduleCard = ({
       className={`flex-row items-center rounded-[22px] justify-between transition-colors duration-press ease-out p-6 ${selected ? "bg-picked" : "bg-card"}`}
       style={{ borderCurve: "continuous" }}
       onPress={handlePress}
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
     >
       <View className="gap-1">
         <Text
@@ -48,14 +50,14 @@ export const ScheduleCard = ({
         >
           {schedule === "setTime"
             ? setTimeDetails.title
-            : noScheduleDetailes.title}
+            : noScheduleDetails.title}
         </Text>
         <Text
           className={`font-body text-[15px] leading-[20px] transition-colors duration-press ease-out ${selected ? "text-accent" : "text-muted"}`}
         >
           {schedule === "setTime"
             ? setTimeDetails.description
-            : noScheduleDetailes.description}
+            : noScheduleDetails.description}
         </Text>
       </View>
 
@@ -64,7 +66,7 @@ export const ScheduleCard = ({
           source={
             schedule === "setTime"
               ? setTimeDetails.source
-              : noScheduleDetailes.source
+              : noScheduleDetails.source
           }
           style={{ width: 107, height: 124 }}
         />

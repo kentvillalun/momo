@@ -22,14 +22,15 @@ export const TypeCard = ({ jar = "vitamins", onPress, selected = false }) => {
   const vitaminDetails = {
     title: "Vitamins",
     source: vitamins,
-    description: "and other\n suplements",
+    description: "and other\nsupplements",
   };
 
   const medicineDetails = {
     title: "Medicine",
     source: medicine,
-    description: "prescribed or\n from the pharmacy",
+    description: "prescribed or\nfrom the pharmacy",
   };
+
   return (
     <Pressable
       onPress={handleOnPress}
@@ -37,7 +38,6 @@ export const TypeCard = ({ jar = "vitamins", onPress, selected = false }) => {
       style={{ borderCurve: "continuous" }}
       accessibilityRole="button"
       accessibilityState={{ selected }}
-      accessibilityHint="Opens the next question"
     >
       <View>
         <Image

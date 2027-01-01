@@ -16,12 +16,13 @@ import Animated, {
   FadeOutLeft,
   FadeOutRight,
 } from "react-native-reanimated";
-import { BottomFade } from "../../components/ui/BottomFade";
 import { useOnboarding } from "../../context/OnboardingContext";
 import { suggestions } from "../../lib/suggestion";
+import { BottomFade } from "../ui/BottomFade";
 
 export const PickQuestion = ({ goingBack }) => {
-  const { name, setName, type, addedNames, setAddedNames, setSchedule } = useOnboarding();
+  const { name, setName, type, addedNames, setAddedNames, setSchedule } =
+    useOnboarding();
   const theme = useColorScheme();
   const [search, setSearch] = useState("");
   const inputRef = useRef(null);
@@ -44,10 +45,10 @@ export const PickQuestion = ({ goingBack }) => {
     opt.name.toLowerCase().includes(query),
   );
 
-  const handleSelect = (name) => {
+  const handleSelect = (newName) => {
     Haptics.selectionAsync();
-    setName(name);
-    setSchedule(null)
+    if (newName !== name) setSchedule(null);
+    setName(newName);
     setSearch("");
     inputRef.current.blur();
   };
@@ -57,6 +58,7 @@ export const PickQuestion = ({ goingBack }) => {
     setAddedNames([...addedNames, { name: newName, type: type }]);
     handleSelect(newName);
   };
+
   return (
     <Animated.View
       className="flex-1 gap-8"
